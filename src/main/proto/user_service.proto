@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package com.example.server.user;
+
+option java_multiple_files = true;
+
+message ErrorMessage {
+    string message = 1;
+    int32 code = 2;
+}
+
+service UserService {
+    rpc Get (UserGetRequest) returns (UserResponse) {}
+    rpc Save (UserCreateRequest) returns (UserResponse) {}
+    rpc Update (UserUpdateRequest) returns (UserResponse) {};
+}
+
+message UserCreateRequest {
+    string email = 1;
+    string name = 2;
+}
+
+message UserUpdateRequest {
+    string id = 1;
+    string email = 2;
+    string name = 3;
+}
+
+message UserGetRequest {
+    string id = 1;
+}
+
+message UserResponse {
+    string id = 1;
+    string email = 2;
+    string name = 3;
+    int64 createdAt = 4;
+}
